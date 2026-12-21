@@ -17,27 +17,10 @@ Non-goals for this candidate: distributed scheduling, multi-tenant isolation, ex
 
 ## 2. System boundaries
 
-```mermaid
-flowchart TB
-    O[Operator / task and policy] --> CLI[Standalone CLI]
-    CLI --> C[Run controller]
-    C --> W[Workspace and Git]
-    C --> P[Planner session]
-    C --> A[Coder session]
-    C --> R[Fresh reviewer session]
-    C --> V[Verification and differential driver]
-    C --> S[(Run state and evidence)]
-    C --> D[Commit and delivery]
-    P --> SDK[Role adapter and Pi runtime]
-    A --> SDK
-    R --> SDK
-    SDK --> B[Request budget guard]
-    B --> M[Configured model provider]
-    A --> W
-    V --> W
-    R --> Q[Disposable review checkout or static read]
-    D --> G[Git remote / optional GitHub PR]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/architecture-dark.svg">
+  <img alt="Operator and CLI feed a run controller that coordinates model sessions, repository checks, and state and delivery." src="assets/diagrams/architecture-light.svg" width="100%">
+</picture>
 
 The controller owns lifecycle decisions; the model sessions supply proposals, edits and assessments. The controller runs verification itself, rather than accepting the coder's report of its test execution. That independence is procedural: commands and code may still be produced by the same agents and execute on the same trusted host.
 
@@ -95,24 +78,10 @@ These are tool registrations and prompt conventions, not an OS capability system
 
 ## 4. Lifecycle and transition contract
 
-```mermaid
-stateDiagram-v2
-    [*] --> preparing
-    preparing --> planning
-    planning --> coding
-    coding --> verifying
-    verifying --> coding: failed check, repair allowed
-    verifying --> reviewing: checks pass or eligible conflict
-    reviewing --> coding: revise
-    reviewing --> waiting: validated conflict, no other unmet criteria
-    waiting --> coding: accepted operator alternative
-    reviewing --> committing: approve or round limit
-    verifying --> committing: review disabled locally
-    committing --> delivering: remote requested and gate satisfied
-    committing --> done: local result
-    delivering --> done
-    done --> [*]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/phases-dark.svg">
+  <img alt="Eight lifecycle phases from preparing to done, with repair, revision, operator pause, and failure exits." src="assets/diagrams/phases-light.svg" width="100%">
+</picture>
 
 Diagram notes: `waiting` is explanatory, not a literal RunPhase; a pause is represented by `outcome = tradeoff_required` plus an interrupt. Failures may exit from any phase and preserve the current state rather than enter `done`. An unapproved candidate may be committed locally; delivery then skips it.
 
@@ -131,33 +100,10 @@ Defaults in the engine: up to 3 repairs per verification step, 2 nominal review 
 
 ## 5. Verification and review contracts
 
-```mermaid
-sequenceDiagram
-    participant C as Controller
-    participant A as Coder
-    participant T as Test process
-    participant V as Differential driver
-    participant R as Fresh reviewer
-    C->>A: Assignment + plan or revision
-    A-->>C: Status and working tree
-    C->>T: Execute selected verification
-    T-->>C: Exit status and output
-    opt Differential configured and tests not failing
-        C->>V: Compare same inputs
-        V-->>C: Report + counterexamples
-    end
-    alt Failed check and repair available
-        C->>A: Failure evidence, repair
-    else Ready for review
-        C->>R: Criteria, diff, verification evidence
-        R-->>C: Criterion-level verdict
-        alt Revision required
-            C->>A: Findings
-        else Approved
-            C->>C: Record change fingerprint
-        end
-    end
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/loops-dark.svg">
+  <img alt="Inner verification loop with up to three repairs per step, and an outer review loop capped at four rounds per sequence." src="assets/diagrams/loops-light.svg" width="100%">
+</picture>
 
 ### 5.1 Test gate
 
@@ -197,29 +143,19 @@ The operator tradeoff path is available when a valid conflict is confirmed and o
 
 ## 6. Cost, context and persistence
 
-```mermaid
-sequenceDiagram
-    participant P as Pi session
-    participant B as BudgetGuard
-    participant L as budget.json
-    participant M as Provider
-    P->>B: Estimate capped request
-    alt Fits budget
-        B->>L: Persist reservation
-        B-->>P: Capped payload
-        P->>M: Transport
-        M-->>P: Response / usage
-        P->>B: Settle
-        B->>L: Persist counters
-    else Insufficient remaining amount
-        B->>L: Record refusal
-        B-->>P: Budget exhausted error
-    end
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/budget-dark.svg">
+  <img alt="Requests are capped, estimated, and reserved before transport, or refused; reported usage settles the reservation." src="assets/diagrams/budget-light.svg" width="100%">
+</picture>
 
 Reservation estimate is `ceil(serialized payload bytes / 3)` input tokens at the higher applicable input/cache-write price, plus capped output tokens at the configured output price (USD per million). The guard subtracts pending reservations and committed spend from the effective ceiling. It writes the provider payload limit, rejects requests whose estimate does not fit, then settles at the greater of computed or reported cost. Missing usage is charged the full reservation. This relies on valid pricing, token estimates, runtime hooks and provider usage; settlement can exceed a reservation. It is not a hard billing cap.
 
 Pi's normal request hook and separate compaction stream hook share the guard. Summary requests settle by reservation ID; background cache warming is disabled for budgeted sessions. The next coder prompt after successful compaction reasserts task and criteria. This re-anchor is coder-only. On interruption, persisted in-flight reservations are conservatively closed; prior spend carries into the resumed run. A shared ledger can account for sequential attempts, but current read-modify-write has no cross-process lock. Do not share it among concurrent runs expecting enforcement of a global cap.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/recovery-dark.svg">
+  <img alt="Pi compaction with a budgeted summary and a coder re-anchor, shown separately from cursor-based recovery after an interruption." src="assets/diagrams/recovery-light.svg" width="100%">
+</picture>
 
 ### 6.1 Run directory
 

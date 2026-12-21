@@ -24,6 +24,11 @@ Three scenarios run sequentially: repair plus reviewer revision and delivery, bu
 
 ## Controlled live experiment (design only)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../docs/assets/diagrams/protocol-dark.svg">
+  <img alt="Eight tasks, two matched arms, three repetitions: 48 planned attempts, none of them run." src="../docs/assets/diagrams/protocol-light.svg" width="100%">
+</picture>
+
 The scientific question is whether orchestration improves externally verified coding outcomes relative to a matched single coder, at equal resource limits. See the [preregistered protocol](protocol.md) for controls, task isolation, endpoints, reporting and precedents.
 
 The proposed pilot is eight independently authored tasks, two configurations and three repetitions (48 planned attempts). The held-out suite, matched single-coder runner and live executor are not yet implemented. No live comparison has been run.

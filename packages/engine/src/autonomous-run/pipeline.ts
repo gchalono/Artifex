@@ -300,7 +300,7 @@ function sha256(text: string): string {
 }
 
 export function defaultRunsRoot(): string {
-  return process.env.FUSION_RUNS_DIR ?? join(homedir(), ".fusion", "runs");
+  return process.env.ARTIFEX_RUNS_DIR ?? join(homedir(), ".artifex", "runs");
 }
 
 function slugify(text: string): string {

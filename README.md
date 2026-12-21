@@ -6,7 +6,7 @@ Artifex is an experimental extension of [Runfusion/Fusion](https://github.com/Ru
 
 [Architecture](docs/architecture.md) · [Benchmarks](docs/benchmarks.md) · [Source & provenance](PROVENANCE.md) · [Security model](SECURITY.md)
 
-> **Research preview · December 2026.** This repository contains a curated source snapshot of the standalone orchestration layer and its tests, not an independently installable distribution. The full runnable development workspace remains in [Fusion at the pinned revision](https://github.com/gchalono/Fusion/tree/fcbaebe8fe94e84f68227d0e6b7b826265ab7245). No production-readiness or coding-correctness guarantee is made.
+> **Research preview · December 2026.** This branch prepares an independently buildable source-install candidate for the orchestration layer. It is not a tagged release; full regression and CI gates are pending. The full runnable development workspace remains in [Fusion at the pinned revision](https://github.com/gchalono/Fusion/tree/fcbaebe8fe94e84f68227d0e6b7b826265ab7245). No production-readiness or coding-correctness guarantee is made.
 
 ## How it works
 
@@ -49,17 +49,28 @@ Browser-enabled review is experimental; its main browser evidence end-to-end sce
 | [Brownfield feature extension](https://github.com/gchalono/test-app/pull/4) | 133s | $0.0188 |
 | [SQLite-backed web app](https://github.com/gchalono/test-app/pull/5) | 170s | $0.0255 |
 
-These are **selected historical attempts**, reported by the development supervisor, not current-version performance guarantees. Across 14 historical runs, seven were pipeline successes; pipeline approval did not always establish correctness. The latest stacked PR reports 211 passing offline autonomous-run tests, excluding a quarantined browser scenario. Artifex has not independently rerun them. [Full evaluation context](docs/benchmarks.md).
+These are **selected historical attempts**, reported by the development supervisor, not current-version performance guarantees. Across 14 historical runs, seven were pipeline successes; pipeline approval did not always establish correctness. The latest stacked PR reports 211 passing offline autonomous-run tests, excluding a quarantined browser scenario. That count belongs to Fusion, not this candidate; see the standalone verification notes for current evidence. [Full evaluation context](docs/benchmarks.md).
 
 ## Explore the implementation
 
-The source snapshot preserves original paths and contents for inspection:
+The source retains original paths with targeted standalone integration changes:
 
 - [Controller and runtime integration](packages/engine/src/autonomous-run/)
 - [Standalone CLI entry](packages/cli/src/commands/run.ts)
 - [Offline tests and fixtures](packages/engine/src/autonomous-run/__tests__/)
 
-To experiment with the current development version, follow the [upstream workspace's fn run guide](https://github.com/gchalono/Fusion/blob/fcbaebe8fe94e84f68227d0e6b7b826265ab7245/docs/autonomous-run.md). That workspace requires its full dependency closure; do not attempt to install this curated snapshot on its own. Use only trusted repositories in a low-privilege disposable environment; no model calls occur by exploring these files.
+## Build the standalone candidate
+
+Requires Node.js 24+, npm, Git and Python 3 for Python targets. No model credentials are needed for build or scripted tests.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm run smoke:cli
+node dist/cli/src/standalone.js run --help
+```
+
+See [standalone installation, provider configuration and verification](docs/standalone.md). Browser packaging and live provider validation remain pending. Use only trusted repositories in a disposable, low-privilege environment. The tool is not a sandbox.
 
 ## Origin and license
 

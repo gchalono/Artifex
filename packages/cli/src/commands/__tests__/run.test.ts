@@ -9,9 +9,9 @@ import { describe, expect, it, vi } from "vitest";
 
 // runRunCommand exit codes are tested against a stubbed pipeline; argument parsing uses the real module.
 const engine = vi.hoisted(() => ({ runAutonomousTask: vi.fn(), loadRunState: vi.fn() }));
-vi.mock("@fusion/engine", async (importOriginal) => ({ ...(await importOriginal<typeof import("@fusion/engine")>()), runAutonomousTask: engine.runAutonomousTask, loadRunState: engine.loadRunState }));
+vi.mock("../../../../engine/src/autonomous-run/index.js", async (importOriginal) => ({ ...(await importOriginal<typeof import("../../../../engine/src/autonomous-run/index.js")>()), runAutonomousTask: engine.runAutonomousTask, loadRunState: engine.loadRunState }));
 
-import { DecisionError } from "@fusion/engine";
+import { DecisionError } from "../../../../engine/src/autonomous-run/index.js";
 import { parseRunArgs, runRunCommand } from "../run.js";
 
 describe("parseRunArgs", () => {

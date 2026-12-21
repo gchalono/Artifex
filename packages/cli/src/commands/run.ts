@@ -1,6 +1,6 @@
 /**
  * FNXC:AutonomousRun 2026-12-20-21:27:
- * `fn run --repo <url|owner/repo|path> --task "<assignment>"` — the simple entry point to Fusion as an autonomous coding agent.
+ * `artifex run --repo <url|owner/repo|path> --task "<assignment>"` — the simple entry point to Fusion as an autonomous coding agent.
  * Requirements (operator): provide a repository and a natural-language assignment; Fusion clones it, plans, implements, runs tests, repairs failures, gets an independent review, commits to a dedicated branch, optionally pushes and opens a PR, and prints a report — without human intervention.
  * Models are selectable per role (planner / coder / reviewer) so planning, coding and review can use different providers or models.
  * Exit codes: 0 success, 1 failed/blocked/unapproved, 2 usage error (including an invalid --decision), 3 paused for an operator decision (tradeoff_required).
@@ -10,15 +10,15 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DEFAULT_THINKING_LADDER, DecisionError, ResumeRefusedError, normalizeLadder, normalizeThinkingFlag, parseModelRef, resolveRunDir, runAutonomousTask, loadRunState, type AutonomousRunOptions, type RunEvent } from "@fusion/engine";
+import { DEFAULT_THINKING_LADDER, DecisionError, ResumeRefusedError, normalizeLadder, normalizeThinkingFlag, parseModelRef, resolveRunDir, runAutonomousTask, loadRunState, type AutonomousRunOptions, type RunEvent } from "../../../engine/src/autonomous-run/index.js";
 
-export const RUN_USAGE = `Usage: fn run --repo <url|owner/repo|path> --task "<assignment>" [options]
-       fn run --resume <run-id|run-dir> [options]
+export const RUN_USAGE = `Usage: artifex run --repo <url|owner/repo|path> --task "<assignment>" [options]
+       artifex run --resume <run-id|run-dir> [options]
 
 Options:
   --repo <spec>             Git URL, GitHub owner/repo, or local path to clone
   --task <text>             Natural-language assignment (or --task-file <path>)
-  --model <provider/model>  Model for all roles (default: Fusion's configured default model)
+  --model <provider/model>  Model for all roles (required unless all role models are supplied)
   --planner-model <p/m>     Override the planning model
   --coder-model <p/m>       Override the coding model
   --reviewer-model <p/m>    Override the independent review model
@@ -57,7 +57,7 @@ Options:
   --budget-ledger <file>    Cumulative spend ledger shared by runs under one authorization
   --budget-ceiling <usd>    Total USD authorized across the ledger (default: --max-cost-usd)
   --max-duration-minutes <n> Wall-clock limit for the whole run
-  --runs-dir <dir>          Where run state is kept (default ~/.fusion/runs, or $FUSION_RUNS_DIR)
+  --runs-dir <dir>          Where run state is kept (default ~/.artifex/runs, or $ARTIFEX_RUNS_DIR)
   --json                    Print the final run state as JSON
   --quiet                   Only print the final summary`;
 
@@ -86,7 +86,7 @@ export function parseRunArgs(argv: string[]): ParsedRunArgs {
     } else if (BOOL_FLAGS.has(name)) {
       flags.add(name);
     } else {
-      return { json: false, quiet: false, error: `Unknown option for fn run: ${arg}` };
+      return { json: false, quiet: false, error: `Unknown option for artifex run: ${arg}` };
     }
   }
   const json = flags.has("--json");
@@ -141,7 +141,7 @@ export function parseRunArgs(argv: string[]): ParsedRunArgs {
     if (!task && values.has("--task-file")) task = readFileSync(values.get("--task-file")!, "utf8");
     const resume = values.get("--resume");
     const repo = values.get("--repo");
-    if (!resume && (!repo || !task?.trim())) return { json, quiet, error: "fn run requires --repo and --task (or --resume)" };
+    if (!resume && (!repo || !task?.trim())) return { json, quiet, error: "artifex run requires --repo and --task (or --resume)" };
     if (values.has("--decision") && values.has("--decision-file")) return { json, quiet, error: "use either --decision or --decision-file, not both" };
     let decisionText = values.get("--decision");
     if (values.has("--decision-file")) {

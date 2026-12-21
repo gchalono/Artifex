@@ -3,6 +3,8 @@
   <img alt="Artifex — verification before delivery. Plan, code, verify, review, deliver." src="docs/assets/brand/banner-light.svg" width="100%">
 </picture>
 
+Artifex is an autonomous software engineering orchestrator built on Pi. It turns development objectives into discrete coding tasks, coordinates separate implementation and review agents, and iterates through automated testing and independent review before submitting pull requests. Its focus is making AI-generated software more reliable with less human intervention.
+
 Artifex takes a Git repository and a task, runs planning and implementation sessions, executes the tests itself rather than trusting the coder's report, and asks a fresh reviewer to judge every acceptance criterion before anything is delivered. Rejected changes get repaired within configured limits; approved ones can go to a Git remote, with the evidence retained either way.
 
 The research question is whether those controls improve **externally verified task completion** at an acceptable inference cost, compared with a single coding agent. That comparison is designed and preregistered in this repository. It has not been run.

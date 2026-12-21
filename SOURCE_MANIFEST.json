@@ -1,0 +1,204 @@
+{
+  "source_repository": "gchalono/Fusion",
+  "source_commit": "fcbaebe8fe94e84f68227d0e6b7b826265ab7245",
+  "kind": "curated-source-snapshot",
+  "standalone_build_verified": false,
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "2725bd5cea92fcd35ee7e343e5df3a241c65f1de"
+    },
+    {
+      "path": "licenses/aider-LICENSE.txt",
+      "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "packages/cli/src/commands/__tests__/run.test.ts",
+      "git_blob_sha": "73621ba99328d93517d4e1ddc8dbb23a20ed3eea"
+    },
+    {
+      "path": "packages/cli/src/commands/run.ts",
+      "git_blob_sha": "be61404eaa5e4e1dc00f7192aba52bed12c8ac77"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/autonomous-run-browser.e2e.slow.test.ts",
+      "git_blob_sha": "a7a37b95240fb74b0561ae981c1aa72ee2606763"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/autonomous-run-recovery.e2e.slow.test.ts",
+      "git_blob_sha": "a104a4c0c786b0f871a6aabd2c261d3e6a8348ad"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/autonomous-run.e2e.slow.test.ts",
+      "git_blob_sha": "e08dc448ec9212eac7f4c4a181bb3b2260db448e"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/autonomous-run.test.ts",
+      "git_blob_sha": "258accc297efa3f4bffd6e7d088dd295cf35771c"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/browser.test.ts",
+      "git_blob_sha": "8cf4aec9a662dbe7a6c5be1a73482ea525520a90"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/budget-refusal-retry.test.ts",
+      "git_blob_sha": "57003d823e3e0c3b83653f121bab928c517988e7"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/budget.test.ts",
+      "git_blob_sha": "57432b6d03f4dcd78392c3d0eb820e9c2f2962e6"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/compaction.test.ts",
+      "git_blob_sha": "94e40215e9e767375591eed80872d74b893c2b2f"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/differential.slow.test.ts",
+      "git_blob_sha": "72d8ca85937455c60804accb9c6d872885401905"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/e2e-driver.ts",
+      "git_blob_sha": "19219521c1394758638f5fb41fffb0c728de3f92"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/.gitignore",
+      "git_blob_sha": "7a60b85e148f80966a550e5ab6a762a907c69ca6"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/base/parse/__init__.py",
+      "git_blob_sha": "3b891d8b817b184d25d6f52be9c2cbee69e4d647"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/candidates/fusion-run1.patch",
+      "git_blob_sha": "457099e4ba8797059327942e98f6976c18604178"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/candidates/fusion-run2.patch",
+      "git_blob_sha": "1f0c3c6f04ea7ffc507cb128c68c32d7721129eb"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/candidates/fusion-run3.patch",
+      "git_blob_sha": "3b4fee863148b9703b5740f306b4710ea0c2aa38"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/candidates/upstream-7418f8d.patch",
+      "git_blob_sha": "7412bc47cbee5abc14ca5bdb8b4139d1dbc16254"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/LICENSE",
+      "git_blob_sha": "6c73b16ceb61bbd19c24ee70684bf28092517c9e"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/README.md",
+      "git_blob_sha": "2ed8f58896fd21d6ea770ffb8d5ab282b006fb52"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/parse-benchmark/spec.json",
+      "git_blob_sha": "0427d933ba697f1b5a8de01343c317f8fe323e89"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/recovery-driver.ts",
+      "git_blob_sha": "967199fd02afe488716abe55de6ac56fdab414cf"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/fixtures/run-scenario.ts",
+      "git_blob_sha": "7cba79e1d45174e29aaaca71e63f8d04ba347866"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/network.test.ts",
+      "git_blob_sha": "b40815612556d5e91cd737a6f5a1578bff91e06b"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/recovery.test.ts",
+      "git_blob_sha": "efd841e5fca8779e6466ded211239b0d7c687b67"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/__tests__/repomap.test.ts",
+      "git_blob_sha": "db528987182c49f12dde0158c33d243b0dfa9603"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/agents.ts",
+      "git_blob_sha": "9e4270c419099d6395073d6fac901cf613d65cb8"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/browser-review.ts",
+      "git_blob_sha": "6d8506c165764a04faf54527652aa0445c7b0d5a"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/browser.ts",
+      "git_blob_sha": "de901ec32404ac31332feb77c6efa36e1bbc1bda"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/budget.ts",
+      "git_blob_sha": "8f3228afe024d1626ee2879d9e7f3c267875655d"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/differential/driver-source.ts",
+      "git_blob_sha": "e82d7b97f958fc0b33d61598293a5c5a4f94a20c"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/differential/runner.ts",
+      "git_blob_sha": "331ea29e976ebad716a1dcfd764304da04bf57f3"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/fake-openai-server.ts",
+      "git_blob_sha": "715e98e4f35a1eab7379fdbc9afbfef96e649059"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/github.ts",
+      "git_blob_sha": "4721438706501ccacbc66be8eccbf15eb1da3395"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/index.ts",
+      "git_blob_sha": "1319c071fbdf86971772bcd8963494bd9c3fb490"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/inspect.ts",
+      "git_blob_sha": "f25b8c92318c57ab4111f5b694bdcf4f7f0372f8"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/network.ts",
+      "git_blob_sha": "8c5276b3b236f7c064871534a08e2d3cdc1b3eb5"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/pipeline.ts",
+      "git_blob_sha": "7ee13ff79af819c4debeb9e7be3dfb6b53155f57"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/process.ts",
+      "git_blob_sha": "022c49504b98cb3ced27ed01674e5790418043c8"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/prompts.ts",
+      "git_blob_sha": "f70a4372cbdc6e98d5a443de53289bef36818f43"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/python-env.ts",
+      "git_blob_sha": "375b95f5785a1bd918aab010eebfeeb26af6a9fe"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/reasoning.ts",
+      "git_blob_sha": "5bc2af993277ad528f38bf20532bf0c33e54d8cd"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/repomap.ts",
+      "git_blob_sha": "e70ad8e8f3cd51c77dc9ccb921fd780d740fd1c7"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/report.ts",
+      "git_blob_sha": "f5c22c0023aaaf8e9ec9a8d58d19706bbe058b44"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/tradeoff.ts",
+      "git_blob_sha": "54900e0863cc176f2b255097ea1cce6b9a7bb8cf"
+    },
+    {
+      "path": "packages/engine/src/autonomous-run/workspace.ts",
+      "git_blob_sha": "bdb4b1f08ffd50331537a27664ab45299ed9b1d8"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "git_blob_sha": "cf458c58555a370d416f5b56370b8d267919cdd9"
+    }
+  ]
+}

@@ -80,7 +80,7 @@ Recorded run: Linux, Node 24.24.0, [source commit 719da81](https://github.com/gc
 
 ### Regression and live results
 
-The latest completed hosted regression on the earlier candidate reported [222/223 passing tests](https://github.com/gchalono/Artifex/actions/runs/50733573522), excluding an inherited quarantined Chromium end-to-end case. The remaining context-compaction fixture was corrected and its unchanged targeted assertion passed; [follow-up CI](https://github.com/gchalono/Artifex/actions/runs/50735022896) is pending.
+The [hosted source-candidate CI](https://github.com/gchalono/Artifex/actions/runs/50735022896) passed **223/223 tests**, all three scripted replay scenarios, typecheck, build, CLI smoke and the production dependency audit (zero known vulnerabilities at inspection time). The inherited quarantined Chromium end-to-end case was not executed. This is not a live-model benchmark or security certification.
 
 Earlier Fusion development runs recorded 7 pipeline approvals across 14 live attempts. They used different revisions and do not establish independent correctness or the performance of this standalone candidate. See the [historical results and failure analysis](docs/benchmarks.md).
 

@@ -27,7 +27,7 @@ Historical costs describe those particular runs and rate assumptions, not curren
 
 ## Standalone controller evidence
 
-At candidate commit `fc99009721f1d4f94d7e55b017d5a65acc063f75`, the broad local suite reported 219 passed / 4 failed, excluding the inherited browser E2E quarantine. Hosted CI on that commit passed [222/223](https://github.com/gchalono/Artifex/actions/runs/50733573522), with only the compaction-event assertion failing. See [standalone verification](standalone.md) for failure classes. The separate [scripted replay](../benchmarks/README.md) reports every replay attempted and an external calculator acceptance check; it is not a benchmark of live model ability.
+At candidate commit `fc99009721f1d4f94d7e55b017d5a65acc063f75`, the broad local suite reported 219 passed / 4 failed, excluding the inherited browser E2E quarantine. Hosted CI on that commit passed [222/223](https://github.com/gchalono/Artifex/actions/runs/50733573522), with only the compaction-event assertion failing. The corrected source-candidate commit `719da819424017febb4e230422b9ad8bf9dcd6a4` then passed [223/223 tests and 3/3 scripted replay scenarios in hosted CI](https://github.com/gchalono/Artifex/actions/runs/50735022896), with the inherited Chromium E2E still quarantined. See [standalone verification](standalone.md) for failure classes. The separate [scripted replay](../benchmarks/README.md) reports every replay attempted and an external calculator acceptance check; it is not a benchmark of live model ability.
 
 ## Future evaluation protocol
 

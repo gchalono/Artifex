@@ -1,7 +1,7 @@
 {
   "source_repository": "gchalono/Fusion",
   "source_commit": "fcbaebe8fe94e84f68227d0e6b7b826265ab7245",
-  "kind": "curated-source-snapshot",
+  "kind": "original-source-base-for-standalone-port",
   "standalone_build_verified": false,
   "files": [
     {
@@ -200,5 +200,6 @@
       "path": "THIRD_PARTY_NOTICES.md",
       "git_blob_sha": "cf458c58555a370d416f5b56370b8d267919cdd9"
     }
-  ]
+  ],
+  "note": "These hashes refer to original Fusion source, not modified files on the standalone release candidate."
 }

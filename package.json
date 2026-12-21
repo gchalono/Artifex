@@ -1,0 +1,44 @@
+{
+  "name": "artifex-local",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "artifex": "./dist/cli/src/standalone.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude '**/*.slow.test.ts'",
+    "cli": "node dist/cli/src/standalone.js",
+    "smoke:cli": "node scripts/cli-smoke.mjs"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "1.1.0",
+    "@earendil-works/pi-coding-agent": "1.1.0",
+    "typescript": "5.9.3",
+    "undici": "8.12.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsx": "4.21.0",
+    "vitest": "4.1.10"
+  },
+  "overrides": {
+    "@earendil-works/chord": "1.1.0",
+    "@earendil-works/pi-agent-core": "1.1.0",
+    "@earendil-works/pi-ai": "1.1.0",
+    "@earendil-works/pi-codemode": "1.1.0",
+    "@earendil-works/pi-mcp": "1.1.0",
+    "@earendil-works/pi-tui": "1.1.0",
+    "cross-spawn": "7.1.1",
+    "minimatch": "11.0.10",
+    "semver": "7.8.6",
+    "undici": "8.12.2"
+  }
+}

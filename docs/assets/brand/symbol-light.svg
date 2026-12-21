@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
+<title id="t">Artifex symbol</title>
+<desc id="d">A slab A whose crossbar is the verification gate.</desc>
+
+<g transform="translate(16 16) scale(1.5)"><path d="M6 58 L24 6 h6.5 L17 58 Z" fill="#1B1E23"/><path d="M33.5 6 H40 L58 58 H47 Z" fill="#1B1E23"/><rect x="11" y="39" width="42" height="6" fill="#A8441F"/></g>
+</svg>

@@ -1,0 +1,19 @@
+ARTIFEX / OFFLINE EVALUATION
+Scripted local model | real Git, Python and Pi runtime | no paid inference
+
+> happy
+Controller test gates: FAIL -> PASS -> PASS
+Reviewer decisions: revise -> approve
+Independent acceptance: 10 arithmetic checks + README passed
+Delivery: verified fresh clone from local Git remote
+PASS | 14 scripted requests | 6361 ms
+
+> budget
+Controller outcome: budget_exhausted; remote branch unchanged
+PASS | 1 scripted requests | 4440 ms
+
+> repair-exhausted
+Controller outcome: failed; remote branch unchanged
+PASS | 5 scripted requests | 5042 ms
+
+3/3 scenarios passed (not a live-model benchmark).

@@ -14,7 +14,7 @@ import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join, resolve as resolvePath } from "node:path";
-import { superviseSpawn, type SupervisedChild } from "@fusion/core";
+import { superviseSpawn, type SupervisedChild } from "../../../core/src/process/process-supervisor.js";
 import { runProcess, tailText } from "./process.js";
 
 /** Planner-declared frontend: how to start the app and which acceptance criteria need browser evidence. */

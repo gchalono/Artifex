@@ -8,7 +8,7 @@
  * Planner and reviewer use read-only tools; only the coder can write files and run shell commands.
  */
 import type { AgentSession } from "@earendil-works/pi-coding-agent";
-import { createResolvedAgentSession } from "../agents/agent-session-helpers.js";
+import { createStandaloneSession } from "../agents/standalone-session.js";
 import type { BudgetGuard } from "./budget.js";
 import { ensureProxyAwareDispatcher } from "./network.js";
 
@@ -306,21 +306,7 @@ function summarizeArgs(args: unknown): string {
 
 /** Default factory: a real Fusion agent session (Pi or a configured runtime) with role-appropriate tools. */
 export const createRoleAgent: RoleAgentFactory = async (options) => {
-  const coding = options.role === "coder";
-  // FNXC:AutonomousRun 2026-12-20-23:22: importing the runtime clobbers Node's env-proxy dispatcher (see network.ts); repair it before any provider request.
   ensureProxyAwareDispatcher();
-  const created = await createResolvedAgentSession({
-    cwd: options.cwd,
-    // "merger" skips host fn_* extension tools, which would boot a PostgreSQL task store this one-shot run does not have.
-    sessionPurpose: coding ? "merger" : options.role === "reviewer" ? "reviewer" : "triage",
-    tools: options.tools ?? (coding ? "coding" : "readonly"),
-    systemPrompt: options.systemPrompt,
-    customTools: [],
-    mcpServers: [],
-    builtinToolsAllowlist: [],
-    ...(options.model ? { defaultProvider: options.model.provider, defaultModelId: options.model.modelId } : {}),
-    defaultThinkingLevel: options.thinkingLevel ?? "off",
-    skillSelection: { projectRootDir: options.cwd, requestedSkillNames: [], sessionPurpose: coding ? "merger" : "triage" },
-  } as Parameters<typeof createResolvedAgentSession>[0]);
+  const created = await createStandaloneSession(options);
   return wrapSession(created.session, options);
 };

@@ -31,6 +31,6 @@ At candidate commit `fc99009721f1d4f94d7e55b017d5a65acc063f75`, the broad local 
 
 ## Future evaluation protocol
 
-Freeze target and agent commit hashes, task briefs, held-out tests, model and effective reasoning, budgets, environment, and sample count. Compare configurations on identical tasks and external tests. Report all attempts, acceptance, external correctness, false acceptances, costs, latency and failure classes. Use frozen checks that the coder cannot modify. Reproduce offline tests first; live comparisons require explicit inference authorization.
+The [controlled protocol](../benchmarks/protocol.md) adapts public research practice: frozen tasks and budgets, matched baseline, seeded paired repetitions, independently isolated grading, complete attempt accounting and contamination controls. The [offline scorer](../benchmarks/analyze.py) validates a frozen schedule and computes task-level acceptance, approval errors, cost and paired differences. Eight synthetic analysis tests cover the record contract and scoring; these are not model results. The proposed 48-attempt pilot remains unexecuted, and its live baseline, held-out tasks and runner are not yet available. New live inference requires separate authorization.
 
 [Historical evidence in Fusion](https://github.com/gchalono/Fusion/tree/fcbaebe8fe94e84f68227d0e6b7b826265ab7245/docs/live-runs) · [Source handoff](https://github.com/gchalono/Fusion/blob/fcbaebe8fe94e84f68227d0e6b7b826265ab7245/AUTONOMOUS_RUN_HANDOFF.md)

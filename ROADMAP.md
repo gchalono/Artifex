@@ -9,7 +9,8 @@
 - [ ] Fix remaining budget overflow-refusal classification and validate reasoning/compaction parity.
 - [ ] Rescue quarantined browser scenario or demote browser capability.
 - [x] Add reproducible scripted controller replay and external calculator acceptance check.
-- [ ] Implement frozen live benchmark targets/runner and execute controlled comparison only with separate inference approval.
+- [x] Define preregistered paired evaluation and add offline schedule/scoring tool with synthetic tests.
+- [ ] Implement matched single-coder baseline, frozen held-out targets, independent grader and live runner and execute controlled comparison only with separate inference approval.
 - [ ] Validate separate distribution, then tag an alpha release.
 
 No new paid inference runs are needed for these offline gates.

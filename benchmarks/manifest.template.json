@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "experiment_id": "artifex-pilot-v1",
+  "seed": 20261220,
+  "repetitions": 3,
+  "provider": "",
+  "model_version": "",
+  "reasoning_policy": "",
+  "budget_usd": null,
+  "timeout_seconds": null,
+  "environment_sha256": "",
+  "pricing_sha256": "",
+  "tool_policy_sha256": "",
+  "configurations": {
+    "single_coder": {"agent_commit": "", "config_sha256": ""},
+    "artifex": {"agent_commit": "", "config_sha256": ""}
+  },
+  "tasks": []
+}

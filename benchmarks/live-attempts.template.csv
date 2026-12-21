@@ -1,1 +1,1 @@
-attempt_id,task_id,target_commit,agent_commit,configuration,provider,model,reasoning,budget_usd,timeout_seconds,outcome,approved,external_pass,elapsed_seconds,estimated_cost_usd,model_calls,failure_class,evidence_ref
+manifest_sha256,attempt_id,status,external_grade,approved,estimated_cost_usd,elapsed_seconds,model_calls,failure_class,candidate_commit,grade_evidence_sha256

@@ -24,8 +24,22 @@ Three scenarios run sequentially: repair plus reviewer revision and delivery, bu
 
 ## Controlled live experiment (design only)
 
-Freeze baseline and treatment implementations and model version. Baseline: one coding role with the same tool access, fixed budget, time cap and verification command. Treatment: Artifex planner, coder, controller test gates and independent review. Both receive identical task briefs but never see the external verifier. Use freshly pinned target commits, separate workspaces and actual provider usage. Repeat each task with the same sample size; alternate execution order; include timeouts and refusals in denominator. Ensure accepted outputs are evaluated on a fresh checkout by the external harness.
+The scientific question is whether orchestration improves externally verified coding outcomes relative to a matched single coder, at equal resource limits. See the [preregistered protocol](protocol.md) for controls, task isolation, endpoints, reporting and precedents.
 
-Primary endpoint: externally accepted tasks / all attempts. Secondary endpoints: false approval (approved but externally rejected), estimated inference spend including failed runs, wall time, tool calls, and failure class. Report per-task data, aggregate uncertainty, model configuration, costs and commit hashes. Separate feature ablations (review disabled, differential disabled, map disabled) only with explicit configuration and equivalent caps; never enable remote delivery without review.
+The proposed pilot is eight independently authored tasks, two configurations and three repetitions (48 planned attempts). The held-out suite, matched single-coder runner and live executor are not yet implemented. No live comparison has been run.
 
-No new live comparisons have been authorized or performed. Start with the checked-in result schema and empty CSV template; do not fill unmeasured values. The historical summary is [here](../docs/benchmarks.md).
+The offline tools prepare and analyze evidence without calling a model:
+
+```sh
+# Fill and freeze manifest.template.json as frozen-manifest.json first.
+python3 benchmarks/analyze.py schedule frozen-manifest.json > schedule.json
+# After an independently executed experiment, supply one record per slot.
+python3 benchmarks/analyze.py score frozen-manifest.json attempts.jsonl > report.json
+python3 -m unittest discover -s benchmarks/tests -v
+```
+
+- [Manifest template](manifest.template.json) — deliberately incomplete.
+- [Attempt format and scoring contract](attempt-record.md) — JSON Lines is authoritative.
+- [Historical evidence](../docs/benchmarks.md) — not comparable live results.
+
+No new paid inference has been authorized or performed as part of this methodology.

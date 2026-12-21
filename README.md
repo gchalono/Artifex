@@ -84,7 +84,7 @@ The [hosted source-candidate CI](https://github.com/gchalono/Artifex/actions/run
 
 Earlier Fusion development runs recorded 7 pipeline approvals across 14 live attempts. They used different revisions and do not establish independent correctness or the performance of this standalone candidate. See the [historical results and failure analysis](docs/benchmarks.md).
 
-The next experiment is a matched comparison against a single coder, measuring externally accepted tasks, false approvals, cost and elapsed time over all attempts. See the [prospective protocol](benchmarks/README.md); no results are claimed.
+The next experiment is a preregistered, paired comparison against a matched single coder, measuring independent task acceptance, false approvals, cost and elapsed time over all planned attempts. The [protocol and offline scorer](benchmarks/README.md) are available; the proposed 48-attempt pilot is not yet executed.
 
 ## Build and run
 

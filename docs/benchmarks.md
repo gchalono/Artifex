@@ -1,6 +1,6 @@
 # Evaluation and benchmarks
 
-All numbers below are reported historical results in the pinned Fusion development reports and pull requests. They were not independently rerun for this curated snapshot.
+Historical results below come from pinned Fusion development reports and pull requests; they have not been independently rerun for Artifex. Separate standalone controller evidence is available below.
 
 ## Live cases
 
@@ -24,6 +24,10 @@ Historical costs describe those particular runs and rate assumptions, not curren
 ## Context ranking proxy
 
 [PR5](https://github.com/gchalono/Fusion/pull/5) reports a retrospective 61-task offline repository-map experiment. Median first gold-file rank: alphabetical overview 103, faithful Aider port 10, adapted ranking 7. The adapted ranking had 8/61 first-place and 18/61 top-three hits, with ~1,002 median extra prompt tokens. Raw experiment scripts were not committed at the snapshot; task completion was not measured. This is not a full-product comparison with Aider.
+
+## Standalone controller evidence
+
+At candidate commit `fc99009721f1d4f94d7e55b017d5a65acc063f75`, the broad local suite reported 219 passed / 4 failed, excluding the inherited browser E2E quarantine. Hosted CI on that commit passed [222/223](https://github.com/gchalono/Artifex/actions/runs/50733573522), with only the compaction-event assertion failing. See [standalone verification](standalone.md) for failure classes. The separate [scripted replay](../benchmarks/README.md) reports every replay attempted and an external calculator acceptance check; it is not a benchmark of live model ability.
 
 ## Future evaluation protocol
 

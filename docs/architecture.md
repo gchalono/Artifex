@@ -1,6 +1,10 @@
 # Architecture
 
-Artifex documents the standalone one-shot fn run path, distinct from the inherited long-lived dashboard/PostgreSQL task orchestrator. The complete runtime and provider implementations are dependencies in the pinned Fusion workspace.
+Artifex documents the standalone one-shot fn run path, distinct from the inherited long-lived dashboard/PostgreSQL task orchestrator. The source-install candidate uses a direct Pi SDK adapter, with the inherited orchestrator remaining in the pinned Fusion workspace. No upstream dashboard or daemon is required.
+
+## Standalone integration boundary
+
+The [CLI entry](../packages/cli/src/standalone.ts) validates explicit provider/model, positive budget, and reviewed remote delivery. The [SDK adapter](../packages/engine/src/agents/standalone-session.ts) resolves the configured model and creates an in-memory session with role-specific tools and no project extension loading. The controller retains the inherited lifecycle; the process supervisor and logger are inherited from Fusion. Browser packaging and full runtime parity are pending.
 
 ## Module map
 

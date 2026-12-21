@@ -1,0 +1,1 @@
+attempt_id,task_id,target_commit,agent_commit,configuration,provider,model,reasoning,budget_usd,timeout_seconds,outcome,approved,external_pass,elapsed_seconds,estimated_cost_usd,model_calls,failure_class,evidence_ref

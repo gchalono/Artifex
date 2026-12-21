@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "scripted-controller-evaluation",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "inputHashes": {
+    "fixture": "1555fd3a8fec9518b964ca332befd3f2f9a0830985bbe9acf038efeb33214aa2",
+    "acceptance": "a48facbbe47a1efc7ac95984e9c21f64a840b4f29b811f717ab07bb1c4505e94",
+    "lockfile": "e3d25c1bd6881db03c05d27f2a90099e4d37014915df2a65a8beaa0cfba901e2",
+    "runner": "1cbc9141496bfe457e4585ec10935a61e32d64944283f3f85f0e54764090c9cb"
+  },
+  "realInferenceCostUsd": 0,
+  "results": [
+    {
+      "scenario": "happy",
+      "status": "pass",
+      "outcome": "success",
+      "requestCount": 14,
+      "verification": [
+        false,
+        true,
+        true
+      ],
+      "review": [
+        "revise",
+        "approve"
+      ],
+      "externalAcceptance": "pass",
+      "delivered": true,
+      "elapsedMs": 6361
+    },
+    {
+      "scenario": "budget",
+      "status": "pass",
+      "outcome": "budget_exhausted",
+      "requestCount": 1,
+      "verification": [],
+      "review": [],
+      "externalAcceptance": "not_run",
+      "delivered": false,
+      "elapsedMs": 4440
+    },
+    {
+      "scenario": "repair-exhausted",
+      "status": "pass",
+      "outcome": "failed",
+      "requestCount": 5,
+      "verification": [
+        false,
+        false
+      ],
+      "review": [],
+      "externalAcceptance": "not_run",
+      "delivered": false,
+      "elapsedMs": 5042
+    }
+  ]
+}

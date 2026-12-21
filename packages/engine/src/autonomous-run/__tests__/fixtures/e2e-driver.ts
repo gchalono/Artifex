@@ -493,7 +493,7 @@ const server = await startFakeOpenAIServer((request) => {
 process.env.ARTIFEX_TEST_KEY = "offline";
 mkdirSync(join(process.env.HOME!, ".artifex"), { recursive: true });
 writeFileSync(join(process.env.HOME!, ".artifex", "providers.json"), JSON.stringify({
-  customProviders: [{ id: "fake", name: "fake", apiType: "openai-compatible", baseUrl: server.baseUrl, apiKeyEnv: "ARTIFEX_TEST_KEY", models: [{ id: "scripted", name: "scripted", reasoning: true, contextWindow: 64000, maxTokens: 4096 }] }],
+  customProviders: [{ id: "fake", name: "fake", apiType: "openai-compatible", baseUrl: server.baseUrl, apiKeyEnv: "ARTIFEX_TEST_KEY", models: [{ id: "scripted", name: "scripted", reasoning: true, contextWindow: scenario === "compaction" ? 128000 : 64000, maxTokens: 4096 }] }],
 }));
 
 const events: string[] = [];

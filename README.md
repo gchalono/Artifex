@@ -2,76 +2,84 @@
 
 **Verification-first autonomous coding orchestration.**
 
-Artifex is an experimental extension of [Runfusion/Fusion](https://github.com/Runfusion/Fusion) that transforms a repository-level assignment into a tested, reviewed change. It explores how structured acceptance criteria, independent reviewer sessions, behavioral regression checks, and persistent execution controls improve the reliability of AI-assisted software development.
+Artifex investigates how independent agent review, behavioral regression checks, and persistent execution controls can improve the reliability of AI-generated software. Given a repository and assignment, it plans the change, implements it, runs controller-owned verification, and requests review before optional delivery.
 
-[Architecture](docs/architecture.md) · [Benchmarks](docs/benchmarks.md) · [Source & provenance](PROVENANCE.md) · [Security model](SECURITY.md)
+[Architecture](docs/architecture.md) · [Offline demo](docs/demo.md) · [Evaluation](docs/benchmarks.md) · [Engineering case study](docs/case-study.md) · [Provenance](PROVENANCE.md)
 
-> **Research preview · December 2026.** This branch prepares an independently buildable source-install candidate for the orchestration layer. It is not a tagged release; full regression and CI gates are pending. The full runnable development workspace remains in [Fusion at the pinned revision](https://github.com/gchalono/Fusion/tree/fcbaebe8fe94e84f68227d0e6b7b826265ab7245). No production-readiness or coding-correctness guarantee is made.
+[![Standalone checks](https://github.com/gchalono/Artifex/actions/workflows/ci.yml/badge.svg?branch=release-prep%2Fstandalone)](https://github.com/gchalono/Artifex/actions/workflows/ci.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> **Research preview — source-install candidate.** Not a tagged release. Full regression and security gates remain open. Browser integration and live standalone provider compatibility are not yet validated. Use only trusted repositories in disposable, low-privilege environments; Artifex is not a sandbox.
+
+## See it work
+
+![Recorded offline evaluation replay](docs/assets/offline-replay.gif)
+
+*Replay of actual terminal output from scripted-model evaluation. Git, Python tests, controller execution and delivery are real; the model responses are fixed. No paid inference; no remote GitHub push. Not a demonstration of live model intelligence.*
+
+Reproduce the walkthrough locally:
+
+```sh
+# Node.js 24+, npm, Git, Python 3
+npm ci --ignore-scripts
+node scripts/offline-eval.mjs --demo
+```
+
+The demo deliberately implements subtraction incorrectly, observes a verification failure, repairs it, revises documentation after reviewer feedback, and delivers to a local Git remote. A separate fresh checkout then passes independent calculator assertions. Run without `--demo` to include budget refusal and exhausted-repair tests.
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    A[Repository + assignment] --> B[Inspect + rank repository context]
-    B --> P[Planner: steps and acceptance criteria]
-    P --> C[Coder: implement]
-    C --> V[Controller: tests + optional differential]
-    V -->|Repair| C
-    V -->|Pass| R[Reviewer: probe + evaluate criteria]
+    A[Repository + assignment] --> P[Inspect and plan]
+    P --> C[Coder implements]
+    C --> V[Controller verification]
+    V -->|Fail| C
+    V -->|Pass| R[Independent reviewer session]
     R -->|Revise| C
     R -->|Confirmed conflict| H[Operator decision]
     H --> C
-    R -->|Approve| D[Commit + optional pull request]
+    R -->|Approve| D[Final checks and optional delivery]
     V -->|Exhausted| F[Preserve failure evidence]
     R -->|Unapproved| F
-    S[Spending guard + checkpoints] -.-> C
+    S[Budget guard and persisted state] -.-> C
     S -.-> R
 ```
 
-## Engineering focus
+- **Acceptance-driven review.** Fresh review sessions evaluate planned criteria; test outcomes are recorded by the controller.
+- **Behavioral differential testing.** Compare Python behavior before and after changes, with explicit allowed differences and optional property-based inputs.
+- **Bounded execution.** Budget reservations, reasoning escalation, context compaction and step recovery aim to keep runs observable and recoverable. Cost caps are estimates, not provider guarantees.
+- **Human decisions.** Confirmed conflicts can pause for operator resolution; remote delivery requires explicit opt-in and review in the standalone CLI.
 
-| Capability | Design |
-| --- | --- |
-| Acceptance-driven review | A fresh reviewer evaluates each planned criterion with evidence; the controller runs the verification command. |
-| Behavioral differential tests | Compare Python behavior before and after a change using explicit allowed differences and optional property-based inputs. |
-| Tradeoff escalation | Pause for an operator decision when a reviewer confirms conflicting requirements. |
-| Adaptive reasoning | Escalate the coder's reasoning effort on review stalls, persistent regressions, or conflict claims. |
-| Repository intelligence | An attributed Aider-derived ranking port identifies relevant definitions before planning. |
-| Execution reliability | Request-level cost reservations, guarded context summarization, persisted step recovery, and approval fingerprints. |
+## Evidence
 
-Browser-enabled review is experimental; its main browser evidence end-to-end scenario is quarantined at this snapshot.
+| Evaluation | Result | Interpretation |
+| --- | ---: | --- |
+| Scripted controller replay | 3/3 scenarios passed | Repair, independent calculator acceptance and refused delivery |
+| Standalone GitHub Actions regression | [222/223 tests passed](https://github.com/gchalono/Artifex/actions/runs/50733573522) | Compaction-event assertion failed; earlier candidate, inherited browser E2E quarantine excluded |
+| Broad standalone local regression | 219/223 tests passed | Four failures; three also passed in hosted CI |
+| Historical Fusion live runs | 7/14 pipeline successes | Different revisions; not independent correctness or standalone performance |
 
-## Historical evidence
+The remaining hosted CI failure was traced to a fixture context-window mismatch; its unchanged targeted regression passes after correction. Full CI for the updated branch is pending. See [all evaluation context](docs/benchmarks.md), [sample replay data](benchmarks/evidence/offline-example.json), [reproduction protocol](benchmarks/README.md) and [release limitations](docs/standalone.md). The planned single-coder versus orchestrator experiment has **not** been executed. No comparative superiority claim.
 
-| Live assignment | Successful run | Estimated inference cost |
-| --- | ---: | ---: |
-| [Greenfield expense CLI](https://github.com/gchalono/test-app/pull/1) | 44s | $0.0045 |
-| [Brownfield feature extension](https://github.com/gchalono/test-app/pull/4) | 133s | $0.0188 |
-| [SQLite-backed web app](https://github.com/gchalono/test-app/pull/5) | 170s | $0.0255 |
-
-These are **selected historical attempts**, reported by the development supervisor, not current-version performance guarantees. Across 14 historical runs, seven were pipeline successes; pipeline approval did not always establish correctness. The latest stacked PR reports 211 passing offline autonomous-run tests, excluding a quarantined browser scenario. That count belongs to Fusion, not this candidate; see the standalone verification notes for current evidence. [Full evaluation context](docs/benchmarks.md).
-
-## Explore the implementation
-
-The source retains original paths with targeted standalone integration changes:
-
-- [Controller and runtime integration](packages/engine/src/autonomous-run/)
-- [Standalone CLI entry](packages/cli/src/commands/run.ts)
-- [Offline tests and fixtures](packages/engine/src/autonomous-run/__tests__/)
-
-## Build the standalone candidate
-
-Requires Node.js 24+, npm, Git and Python 3 for Python targets. No model credentials are needed for build or scripted tests.
+## Build and explore
 
 ```sh
-npm ci --ignore-scripts
+npm run typecheck
 npm run build
 npm run smoke:cli
 node dist/cli/src/standalone.js run --help
 ```
 
-See [standalone installation, provider configuration and verification](docs/standalone.md). Browser packaging and live provider validation remain pending. Use only trusted repositories in a disposable, low-privilege environment. The tool is not a sandbox.
+[Standalone configuration](docs/standalone.md) covers provider setup and live usage (explicit model, budget and rates required). For evaluation requiring Hypothesis, install the pinned Python dependency listed in CI. Full tests: `npm test`. No npm package is published.
+
+| Start here | Purpose |
+| --- | --- |
+| [Controller](packages/engine/src/autonomous-run/pipeline.ts) | Run lifecycle, review, verification and delivery |
+| [Pi adapter](packages/engine/src/agents/standalone-session.ts) | Direct SDK integration |
+| [Behavioral checks](packages/engine/src/autonomous-run/differential/) | Baseline/candidate comparison |
+| [Offline evaluation](benchmarks/README.md) | Reproduce evidence and inspect the proposed experiment |
+| [Roadmap](ROADMAP.md) · [Security](SECURITY.md) | Known limitations and release gates |
 
 ## Origin and license
 
-Project direction: Gillan Chalono. Development and evaluation have been assisted by Codex and Claude Code. Artifex builds on Runfusion's MIT-licensed infrastructure and uses the existing Pi runtime. Portions of the repository map are adapted from Aider under Apache-2.0. See [provenance](PROVENANCE.md), [MIT license](LICENSE), and [third-party notices](THIRD_PARTY_NOTICES.md). Artifex is not affiliated with or endorsed by these upstream projects.
+Project direction: Gillan Chalono. AI-assisted implementation and review: Codex and Claude Code. Artifex extends [Runfusion/Fusion](https://github.com/Runfusion/Fusion) (MIT), uses the Pi runtime, and contains an attributed Apache-2.0 adaptation of Aider's repository ranking. Original and inherited components are distinguished in [PROVENANCE.md](PROVENANCE.md); see [third-party notices](THIRD_PARTY_NOTICES.md). Not affiliated with or endorsed by these projects or AI labs.

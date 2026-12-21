@@ -28,5 +28,6 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run smoke:cli
-      - run: npm test
+      - run: node scripts/offline-eval.mjs
       - run: npm audit --omit=dev --audit-level=high
+      - run: npm test
